@@ -1,0 +1,538 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #000000; -webkit-text-stroke: #478ace; background-color: #ffffff; background-color: rgba(255, 255, 255, 0)}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #000000; -webkit-text-stroke: #478ace; background-color: #ffffff; background-color: rgba(255, 255, 255, 0); min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="de"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;AI Bildgenerator&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #0d1117; /* Dunkler Hintergrund */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #e6e6e6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.scrollable-content {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>max-height: 70vh; /* Begrenzung der Höhe des Modalinhalts */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>overflow-y: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>-ms-overflow-style: none; /* IE and Edge */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scrollbar-width: none; /* Firefox */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.scrollable-content::-webkit-scrollbar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: none; /* Chrome, Safari, Opera */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Custom loading spinner */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.spinner {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 4px solid rgba(255, 255, 255, 0.3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-top: 4px solid #34d399;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 40px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 40px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: spin 1s linear infinite;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes spin {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>0% { transform: rotate(0deg); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>100% { transform: rotate(360deg); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="p-4 sm:p-8"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-4xl mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-4xl font-bold text-center mb-6 text-green-400"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Intelligenter Bildgenerator</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-center text-gray-400 mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Erstellen Sie ein vollständig strukturiertes Bild, indem Sie alle Parameter auswählen. **Die Ergebnisse sind auf Realismus ausgerichtet.**</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- NEUE SEKTION: Referenzbild Upload --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="mb-8 p-6 bg-[#161b22] rounded-xl shadow-2xl"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;label class="block text-lg font-semibold mb-3 text-gray-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Referenzbild (Optional)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="file" id="referenceImageInput" accept="image/*" class="w-full text-gray-300 mb-4 bg-[#0d1117] p-2 rounded-lg border border-gray-700" onchange="handleImageUpload(event)"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="imagePreviewContainer" class="mt-4 hidden p-3 border border-gray-600 rounded-lg bg-[#0d1117]"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm text-gray-400 mb-2"&gt;Hochgeladenes Bild (kleine Vorschau):&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;img id="imagePreview" class="max-w-40 max-h-32 h-auto rounded-lg mx-auto border border-green-500/50" alt="Referenzbild Vorschau"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onclick="removeReferenceImage()" class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded-lg transition-colors shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>Bild entfernen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Parameter-Buttons (jetzt 8 Stück im 3x? Grid) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="mb-8 grid grid-cols-2 md:grid-cols-3 gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('gender')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="gender"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;👤&lt;/span&gt; Geschlecht/Motiv</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="gender-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('activity')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="activity"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;🏃&lt;/span&gt; Aktivität</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="activity-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('scenery')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="scenery"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;🏞️&lt;/span&gt; Szenerie</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="scenery-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('time')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="time"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;☀️&lt;/span&gt; Tageszeit</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="time-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('clothing')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="clothing"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;👕&lt;/span&gt; Kleidung</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="clothing-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('shot')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="shot"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;📸&lt;/span&gt; Bildausschnitt</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="shot-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Fokus Button --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('focus')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="focus"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;🎯&lt;/span&gt; Fokus</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="focus-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Seitenverhältnis Button --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="openParameterModal('aspectRatio')" class="param-btn bg-gray-700 hover:bg-green-600 transition-colors text-white font-semibold py-3 px-4 rounded-lg shadow-lg" data-category="aspectRatio"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl mr-2"&gt;🖼️&lt;/span&gt; Seitenverhältnis</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span id="aspectRatio-value" class="block text-sm font-normal text-green-300 mt-1"&gt;Auswählen&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Generieren Button --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="text-center mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="generateBtn" onclick="generateImage()" class="w-full md:w-auto bg-green-500 hover:bg-green-400 text-gray-900 font-extrabold py-4 px-12 rounded-lg text-xl transition-all shadow-xl hover:shadow-green-500/50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Bild Generieren</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Generiertes Bild und Ladezustand --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="p-6 bg-[#161b22] rounded-xl shadow-2xl min-h-[300px] flex items-center justify-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="imageDisplay"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-500 text-center"&gt;Ihr generiertes Bild wird hier erscheinen.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Parameter Auswahl Modal (Dialog Element) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;dialog id="parameterModal" class="p-0 backdrop:bg-black/80 rounded-xl bg-[#1f2937] text-white shadow-2xl w-11/12 max-w-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="p-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2 id="modalTitle" class="text-2xl font-bold text-green-400"&gt;Parameter wählen&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onclick="closeParameterModal()" class="text-gray-400 hover:text-white transition-colors text-3xl leading-none"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&amp;times;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p id="modalDescription" class="mb-5 text-gray-300"&gt;&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="modalOptionsContainer" class="grid grid-cols-2 gap-3 scrollable-content"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Optionen werden hier dynamisch eingefügt --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/dialog&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script type="module"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Globale Variablen für Firebase (werden hier nicht benötigt, aber für die Canvas-Umgebung beibehalten)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Der API-Schlüssel wurde auf den leeren String gesetzt,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// um die automatische Bereitstellung durch die Canvas-Umgebung zu ermöglichen.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const apiKey = "";<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Globale Variable für das Referenzbild</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let imageData = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>base64: null,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>mimeType: null</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Definition der wählbaren Parameter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const PARAMETERS = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gender: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Geschlecht/Motiv",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Wählen Sie das Hauptmotiv des Bildes.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "Eine junge Frau", label: "Junge Frau" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "Ein junger Mann", label: "Junger Mann" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "Eine ältere Person", label: "Ältere Person" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "Eine Gruppe von Kindern", label: "Kindergruppe" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>activity: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Aktivität",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Wählen Sie die Hauptaktion oder Pose des Motivs.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "is walking casually, taking a stroll", label: "Spazieren gehen" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "is standing still, looking relaxed", label: "Stehen" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "strikes a dynamic model pose, looking confident", label: "Modelpose" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "is sitting down, looking comfortable", label: "Sitzen" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scenery: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Szenerie (Umgebung)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Wählen Sie den Ort der Szene.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "in einem dichten grünen Wald", label: "Wald" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "in der geschäftigen Innenstadt bei Nacht", label: "Stadt" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "an einem sonnigen Sandstrand", label: "Strand" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "auf einem verschneiten Berggipfel", label: "Berge" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "in einer kargen Wüste", label: "Wüste" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>time: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Tageszeit",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Wählen Sie die Beleuchtung und Stimmung der Szene.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "mit weichem Morgenlicht", label: "Morgen" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "unter hellen Mittagsschatten", label: "Mittag" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "eingetaucht in die dramatische Abenddämmerung", label: "Abenddämmerung" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "beleuchtet von Straßenlaternen bei Nacht", label: "Nacht" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>clothing: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Kleidung/Stil",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Definieren Sie den Stil der Kleidung oder des Motivs.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "getragen in einem eleganten Abendkleid", label: "Elegant" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "gekleidet in lässiger Jeans und T-Shirt", label: "Lässig" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "mit einfacher Sportkleidung", label: "Sportlich" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "in einem Business-Anzug", label: "Business" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>shot: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Bildausschnitt/Kamera",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Wählen Sie die Perspektive der Aufnahme.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "extrem detailreiche Nahaufnahme", label: "Nahaufnahme" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "Halbtotale, die das Motiv von der Hüfte aufwärts zeigt", label: "Halbtotale" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "weite Totale, die das Motiv vollständig in der Umgebung zeigt", label: "Totale" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "aufgenommen aus einer normalen Augenhöhe", label: "Augenhöhe" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Fokus-Parameter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>focus: {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Fokus im Bild",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Wählen Sie das Schlüsselelement, das im Bild scharf hervorgehoben werden soll (geringe Schärfentiefe).",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "focus on the hat", label: "Hut" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "focus on the shoes", label: "Schuh" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "focus on the clothing details", label: "Kleidung" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Seitenverhältnis-Parameter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>aspectRatio: {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Seitenverhältnis",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: "Wählen Sie das Format für das generierte Bild.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "aspect ratio 1:1, square format", label: "Quadratisch (1:1)" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "aspect ratio 16:9, cinematic wide screen", label: "Landschaft (16:9)" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{ value: "aspect ratio 9:16, vertical full body portrait", label: "Porträt (9:16)" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>current: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const modal = document.getElementById('parameterModal');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const modalTitle = document.getElementById('modalTitle');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const modalDescription = document.getElementById('modalDescription');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const modalOptionsContainer = document.getElementById('modalOptionsContainer');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const imageDisplay = document.getElementById('imageDisplay');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const generateBtn = document.getElementById('generateBtn');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentCategory = ''; // Speichert die Kategorie des aktuell geöffneten Modals</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.openParameterModal = (category) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentCategory = category;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const param = PARAMETERS[category];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modalTitle.textContent = param.title;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modalDescription.textContent = param.description;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modalOptionsContainer.innerHTML = '';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>param.options.forEach(option =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const isSelected = param.current === option.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const buttonClass = isSelected<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>? "bg-green-600 ring-4 ring-green-300 text-white"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>: "bg-gray-600 hover:bg-gray-500 text-gray-200";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const buttonHtml = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>class="p-3 rounded-lg font-medium transition-all text-sm shadow-md ${buttonClass}"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>onclick="updatePromptParameter('${category}', '${option.value}', '${option.label.replace(/'/g, "\\'")}')"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>${option.label}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>modalOptionsContainer.insertAdjacentHTML('beforeend', buttonHtml);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modal.showModal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.closeParameterModal = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>modal.close();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.updatePromptParameter = (category, value, label) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>PARAMETERS[category].current = value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById(`${category}-value`).textContent = label;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Aktualisieren der Farbe des Haupt-Buttons</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const mainButton = document.querySelector(`.param-btn[data-category="${category}"]`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (mainButton) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>mainButton.classList.remove('bg-gray-700', 'bg-green-600');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>mainButton.classList.add('bg-green-700', 'hover:bg-green-600');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>closeParameterModal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Hilfsfunktion, um nur den Base64-Teil zu extrahieren (ohne Data URI Präfix)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const base64ToBase64Url = (base64) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const match = base64.match(/^data:(.+?);base64,(.*)$/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return match ? match[2] : base64;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Funktion zum Verarbeiten des Bilduploads</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.handleImageUpload = (event) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const file = event.target.files[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const previewContainer = document.getElementById('imagePreviewContainer');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const preview = document.getElementById('imagePreview');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (file) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const reader = new FileReader();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>reader.onload = (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const base64 = e.target.result;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>imageData.base64 = base64ToBase64Url(base64); // Nur der Base64-Teil</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>imageData.mimeType = file.type;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>preview.src = base64;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>previewContainer.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>reader.readAsDataURL(file);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>removeReferenceImage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Funktion zum Entfernen des Bildes</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.removeReferenceImage = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>imageData.base64 = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>imageData.mimeType = null;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const input = document.getElementById('referenceImageInput');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>input.value = ''; // Eingabefeld zurücksetzen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('imagePreviewContainer').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// buildPrompt Funktion verwendet jetzt nur noch Parameter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const buildPrompt = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const gender = PARAMETERS.gender.current;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const activity = PARAMETERS.activity.current;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const clothing = PARAMETERS.clothing.current;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const scenery = PARAMETERS.scenery.current;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const time = PARAMETERS.time.current;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const shot = PARAMETERS.shot.current;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const focus = PARAMETERS.focus.current;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const aspectRatio = PARAMETERS.aspectRatio.current;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Sicherstellen, dass die Kernelemente vorhanden sind</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!gender || !activity || !scenery) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                 </span>return "";<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Struktur: [Gender] [Activity], [Clothing] [Scenery] [Time].</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let parts = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>gender,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>activity,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>clothing,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scenery,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>time</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>].filter(p =&gt; p).join(' '); // Leere Strings entfernen und zusammenfügen</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let structuredPrompt = parts.replace(/\s+/g, ' ').trim() + ".";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Bildausschnitt als separate Anweisung hinzufügen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (shot) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>structuredPrompt += " " + shot.replace(/[.,;:]$/, '') + ".";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Fokus-Anweisung hinzufügen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (focus) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>structuredPrompt += " " + focus + ", shallow depth of field.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Seitenverhältnis als letzte Anweisung hinzufügen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (aspectRatio) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>structuredPrompt += " " + aspectRatio + ".";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Stil-Qualifikatoren für Realismus</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>structuredPrompt += " Fotografie, realistisch, ultra-detailliert, 8K, filmische Beleuchtung, tiefenschärfe, natürliche Farben. Behalte den Stil der Fotografie bei.";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return structuredPrompt.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const sleep = (ms) =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.generateImage = async () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const finalPrompt = buildPrompt();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Validierung prüft jetzt auf die benötigten Parameter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!finalPrompt || PARAMETERS.gender.current === "" || PARAMETERS.activity.current === "" || PARAMETERS.scenery.current === "") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                 </span>imageDisplay.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 bg-yellow-900/50 border border-yellow-500 rounded-lg text-yellow-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>Bitte wählen Sie mindestens **Geschlecht/Motiv**, **Aktivität** und **Szenerie** aus, um ein aussagekräftiges Bild zu generieren.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// UI für Ladevorgang aktualisieren</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateBtn.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateBtn.innerHTML = '&lt;div class="spinner border-t-white mx-auto"&gt;&lt;/div&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>imageDisplay.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col items-center p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="spinner"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;!-- Verbesserte Lade-Feedback-Nachricht --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="mt-4 text-xl text-green-400 font-bold"&gt;Generierung gestartet...&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="mt-2 text-sm text-gray-400 text-center"&gt;Die KI erstellt das Bild anhand folgender Anweisung:&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="mt-1 text-xs text-gray-500 text-center px-4 italic max-w-md"&gt;"${finalPrompt}"&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// *** API-URL und MODEL: gemini-2.5-flash-image-preview ***</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${apiKey}`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 1. Teile für den Inhalt erstellen (Prompt + optionales Bild)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const parts = [{ text: finalPrompt }];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (imageData.base64 &amp;&amp; imageData.mimeType) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Füge das Referenzbild am Anfang hinzu</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>parts.unshift({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>inlineData: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>mimeType: imageData.mimeType,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>data: imageData.base64</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const payload = {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>contents: [{ parts: parts }],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>generationConfig: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>responseModalities: ['IMAGE'], // Sagt der API, dass wir ein Bild erwarten</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let response = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let result = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let success = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let retries = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const maxRetries = 5;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Exponential Backoff für API-Aufruf</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>while (retries &lt; maxRetries) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>response = await fetch(apiUrl, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>method: 'POST',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>headers: { 'Content-Type': 'application/json' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>body: JSON.stringify(payload)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (response.ok) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>result = await response.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>success = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>break;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>} else if (response.status === 429 || response.status &gt;= 500) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// Erhöhung der Basisverzögerung</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>throw new Error(`API error with status ${response.status}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>result = await response.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>throw new Error(`Client error: ${JSON.stringify(result)}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} catch (error) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>retries++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>console.error('API-Fehler:', error);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (retries &lt; maxRetries) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// Basisverzögerung von 2000ms</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>const delay = Math.pow(2, retries) * 2000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>await sleep(delay);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>imageDisplay.innerHTML = `&lt;div class="p-4 bg-red-900/50 border border-red-500 rounded-lg text-red-100"&gt;Fehler nach ${maxRetries} Versuchen: Das Bild konnte nicht generiert werden. Bitte versuchen Sie es später erneut.&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Verbesserte Fehlerbehandlung und Verarbeitung des Ergebnisses</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (success) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const candidate = result.candidates?.[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const promptFeedback = result.promptFeedback;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (promptFeedback &amp;&amp; promptFeedback.blockReason) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// Falls die Generierung aufgrund von Sicherheitsrichtlinien blockiert wurde</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>imageDisplay.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="p-4 bg-red-900/50 border border-red-500 rounded-lg text-red-100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>Generierung blockiert: Der Prompt verstößt möglicherweise gegen die Sicherheitsrichtlinien. Bitte ändern Sie Ihren Prompt und versuchen Sie es erneut.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else if (candidate) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// Erfolgreicher Pfad: Kandidat ist vorhanden</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const imagePart = candidate.content?.parts?.find(p =&gt; p.inlineData);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (imagePart) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>const base64Data = imagePart.inlineData.data;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>const imageUrl = `data:image/png;base64,${base64Data}`;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>imageDisplay.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;img<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>src="${imageUrl}"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>alt="Generiertes AI Bild"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>class="w-full h-auto rounded-lg shadow-xl"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>onerror="this.onerror=null; this.src='https://placehold.co/800x450/333/eee?text=Bild+Laden+Fehlgeschlagen'"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                         </span>// Fall: Kandidat ist da, aber keine Bilddaten (unerwartet)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                         </span>imageDisplay.innerHTML = `&lt;div class="p-4 bg-red-900/50 border border-red-500 rounded-lg text-red-100"&gt;Generierungsfehler: Die API hat keine Bilddaten zurückgegeben.&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>// Fall: success=true, aber kein Kandidat und keine Blockierung</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>imageDisplay.innerHTML = `&lt;div class="p-4 bg-red-900/50 border border-red-500 rounded-lg text-red-100"&gt;Generierungsfehler: Unerwartete Antwortstruktur von der API.&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// UI zurücksetzen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateBtn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>generateBtn.innerHTML = 'Bild Generieren';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
